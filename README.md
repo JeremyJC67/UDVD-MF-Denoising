@@ -15,7 +15,7 @@
 ## Introduction
  This set of code is a fully unsupervised framework, namely **unsupervised deep video denoiser (UDVD)**, to train denoising models using exclusively real noisy data collected from a transmission electron microscope (TEM). The framework enables recovery of atomic-resolution information from TEM data, potentially improving the signal-to-noise ratio (SNR) by more than an order of magnitude.
  
- Assuming the data has minimal correlated noise, the denoiser will take a TEM dataset in `.tif` or `.npy` format collected from a direct electron detector and generate the denoised result as a `.npy` file, which can be further converted to other file formats. It is recommended to run this denoiser on high-performance computers (hpc). Check with hpc staff if necessary changes to installation and running commands are needed.
+Assuming the data has minimal correlated noise, the denoiser will take a TEM dataset in `.tif` or `.npy` format collected from a direct electron detector and generate the denoised result as a `.npy` file, which can be further converted to other file formats. It is recommended to run this denoiser on high-performance computers (hpc). Check with hpc staff if necessary changes to installation and running commands are needed.
 
 ## Usage
 ### Installation
@@ -24,6 +24,17 @@ git clone https://github.com/crozier-del/UDVD-MF-Denoising
 cd UDVD-MF-Denoising
 conda env create -n denoise-HDR -f environment.yaml
 ```
+
+### Preparing JPG frame datasets
+If your raw data are stored as individual `.jpg` frames, first convert the sequence into a lossless stack that UDVD can read:
+
+```shell
+python convert_jpg_stack.py \
+    --input-dir /path/to/jpg_frames \
+    --output /path/to/output_stack.npy   # or .tif
+```
+
+The script sorts frames lexicographically, converts them to float32 grayscale, and writes a `[num_frames, H, W]` tensor to `.npy` (or a multi-page `.tif`). Use the generated stack as the `--data` argument in the next step.
 
 ### Running
 ```shell
@@ -72,4 +83,3 @@ A. Marcos Morales, M. Leibovich, S. Mohan, J. L. Vincent, P. Haluai, M. Tan, P. 
 ## Support
 
 If you encounter any issues or have questions about the project, please contact us at [CROZIER@asu.edu](mailto:CROZIER@asu.edu) or [ywan1240@asu.edu](mailto:ywan1240@asu.edu).
-

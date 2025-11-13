@@ -1,0 +1,16 @@
+# Bytecode / cache
+__pycache__/
+*.pyc
+
+# Logs / checkpoints
+*.log
+*.pth
+
+# Local data artifacts
+*.npy
+*.tif
+dataset/
+
+# Editors / misc
+.DS_Store
+run.log
